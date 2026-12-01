@@ -1,0 +1,541 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduFeedback | Learning Platform</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #f1f5f9;
+
+    color: #1e293b;
+
+}
+
+header {
+
+    background: #172554;
+
+    color: white;
+
+    padding: 25px;
+
+}
+
+header h1 { margin: 0; }
+
+nav {
+
+    background: #1e3a8a;
+
+    padding: 12px;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+button {
+
+    background: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 18px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+}
+
+button:hover { background: #1d4ed8; }
+
+main {
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 20px;
+
+}
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+    gap: 15px;
+
+}
+
+.card, .panel {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px #0000000d;
+
+    margin-bottom: 20px;
+
+}
+
+.number {
+
+    font-size: 30px;
+
+    color: #2563eb;
+
+    font-weight: bold;
+
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+td, th {
+
+    padding: 12px;
+
+    text-align: left;
+
+    border-bottom: 1px solid #e2e8f0;
+
+}
+
+input, select, textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin: 8px 0 16px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    font: inherit;
+
+}
+
+progress {
+
+    width: 100%;
+
+    height: 20px;
+
+}
+
+.hidden { display: none; }
+
+footer {
+
+    text-align: center;
+
+    padding: 20px;
+
+    color: #64748b;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>EduFeedback</h1>
+
+    <p>Empowering educators. Improving learning.</p>
+
+</header>
+
+<nav>
+
+    <button onclick="showPage('dashboard')">Dashboard</button>
+
+    <button onclick="showPage('students')">Students</button>
+
+    <button onclick="showPage('feedback')">Feedback</button>
+
+    <button onclick="showPage('progress')">Learning Progress</button>
+
+</nav>
+
+<main>
+
+<section id="dashboard">
+
+    <h2>Educator Dashboard</h2>
+
+    <p>Welcome to your educational workspace.</p>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <p>Students</p>
+
+            <div class="number">3</div>
+
+        </div>
+
+        <div class="card">
+
+            <p>Assessments</p>
+
+            <div class="number">3</div>
+
+        </div>
+
+        <div class="card">
+
+            <p>Average Grade</p>
+
+            <div class="number">80%</div>
+
+        </div>
+
+        <div class="card">
+
+            <p>Feedback Records</p>
+
+            <div class="number" id="feedbackCount">0</div>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Our Mission</h2>
+
+        <p>EduFeedback helps teachers and trainers deliver personalised feedback, manage assessments and monitor individual learning journeys.</p>
+
+    </div>
+
+</section>
+
+<section id="students" class="hidden">
+
+    <div class="panel">
+
+        <h2>Student Management</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Student</th>
+
+                    <th>Grade</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>Student A</td>
+
+                    <td>85%</td>
+
+                    <td>Good</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Student B</td>
+
+                    <td>70%</td>
+
+                    <td>Developing</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Student C</td>
+
+                    <td>85%</td>
+
+                    <td>Good</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<section id="feedback" class="hidden">
+
+    <div class="panel">
+
+        <h2>Personalised Feedback</h2>
+
+        <label for="student">Select Student</label>
+
+        <select id="student">
+
+            <option>Student A</option>
+
+            <option>Student B</option>
+
+            <option>Student C</option>
+
+        </select>
+
+        <label for="assessment">Assessment</label>
+
+        <input id="assessment" placeholder="Assessment title">
+
+        <label for="comments">Educator Feedback</label>
+
+        <textarea id="comments" rows="5"
+
+        placeholder="Write personalised feedback..."></textarea>
+
+        <button onclick="saveFeedback()">Save Feedback</button>
+
+        <p id="message" role="status"></p>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Feedback History</h2>
+
+        <div id="history"></div>
+
+    </div>
+
+</section>
+
+<section id="progress" class="hidden">
+
+    <div class="panel">
+
+        <h2>Learning Progress</h2>
+
+        <p>Student A — 85%</p>
+
+        <progress value="85" max="100"></progress>
+
+        <p>Student B — 70%</p>
+
+        <progress value="70" max="100"></progress>
+
+        <p>Student C — 85%</p>
+
+        <progress value="85" max="100"></progress>
+
+    </div>
+
+</section>
+
+<div class="panel">
+
+    <h3>Responsible AI and Privacy</h3>
+
+    <p>Future versions will include AI-assisted feedback with educator validation, accessibility features and student data protection.</p>
+
+    <small>Demonstration only. Use fictional student data.</small>
+
+</div>
+
+</main>
+
+<footer>
+
+    EduFeedback | Open Source Educational Project<br>
+
+    Early Development Prototype — Version 0.1
+
+</footer>
+
+<script>
+
+let records = [];
+
+try {
+
+    records = JSON.parse(
+
+        localStorage.getItem('eduFeedbackRecords') || '[]'
+
+    );
+
+} catch (error) {
+
+    records = [];
+
+}
+
+function showPage(page) {
+
+    document.querySelectorAll('main > section').forEach(
+
+        section => section.classList.add('hidden')
+
+    );
+
+    document.getElementById(page).classList.remove('hidden');
+
+}
+
+function saveFeedback() {
+
+    const student = document.getElementById('student').value;
+
+    const assessment = document.getElementById('assessment').value.trim();
+
+    const comments = document.getElementById('comments').value.trim();
+
+    if (!assessment || !comments) {
+
+        document.getElementById('message').textContent =
+
+            'Please complete all fields.';
+
+        return;
+
+    }
+
+    records.push({
+
+        student,
+
+        assessment,
+
+        comments,
+
+        date: new Date().toLocaleDateString()
+
+    });
+
+    let saved = true;
+
+    try {
+
+        localStorage.setItem(
+
+            'eduFeedbackRecords',
+
+            JSON.stringify(records)
+
+        );
+
+    } catch (error) {
+
+        saved = false;
+
+    }
+
+    document.getElementById('message').textContent = saved
+
+        ? 'Feedback saved successfully.'
+
+        : 'Feedback added for this session only.';
+
+    document.getElementById('assessment').value = '';
+
+    document.getElementById('comments').value = '';
+
+    renderFeedback();
+
+}
+
+function renderFeedback() {
+
+    const history = document.getElementById('history');
+
+    history.replaceChildren();
+
+    if (!records.length) {
+
+        history.textContent = 'No feedback records yet.';
+
+    }
+
+    records.slice().reverse().forEach(record => {
+
+        const card = document.createElement('div');
+
+        card.className = 'card';
+
+        const title = document.createElement('h3');
+
+        title.textContent = record.student + ' — ' + record.assessment;
+
+        const comment = document.createElement('p');
+
+        comment.textContent = record.comments;
+
+        const date = document.createElement('small');
+
+        date.textContent = record.date;
+
+        card.append(title, comment, date);
+
+        history.appendChild(card);
+
+    });
+
+    document.getElementById('feedbackCount').textContent =
+
+        records.length;
+
+}
+
+renderFeedback();
+
+</script>
+
+</body>
+
+</html>
